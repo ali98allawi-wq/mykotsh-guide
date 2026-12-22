@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>دليل التحدي</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{
+  --page:#eaf5f4; --sheet:#ffffff; --ink:#15324c; --soft:#4b6579; --line:#c4dbdc;
+  --glaze:#0f8794; --glaze-pale:#c9e9ea; --rumman:#c9314f; --rumman-pale:#fadde2; --saffron:#f5b32a; --saffron-pale:#fdebc3;
+  --thread:#8fb7bb; --empty:#ffffff;
+}
+[data-theme=dark]{
+  --page:#0e2436; --sheet:#17344a; --ink:#eaf5f4; --soft:#a9c3cf; --line:#2d5067;
+  --glaze:#3cc0cb; --glaze-pale:#1b4c5b; --rumman:#ff8197; --rumman-pale:#50293a; --saffron:#f8c04a; --saffron-pale:#4d4226;
+  --thread:#48707f; --empty:#17344a;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font:400 17px/1.75 "Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;
+  padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:560px;margin:0 auto;padding:0 20px 40px}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","Readex Pro",system-ui,sans-serif;font-weight:800;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(34px,10vw,46px)}
+h2{font-size:clamp(25px,7.2vw,32px);margin-bottom:8px}
+h3{font-size:20px;font-weight:700}
+section{padding-top:56px}
+p.lead{color:var(--soft);max-width:44ch}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:14px}
+.top a{color:var(--glaze);font-weight:600;text-decoration:none;padding:10px 0}
+#theme{width:44px;height:44px;display:grid;place-items:center;margin-inline-start:auto}
+#theme svg{width:26px;height:26px}
+.hero{padding-top:14px}
+#beads{display:block;width:100%;height:auto;margin:22px 0 6px;touch-action:manipulation}
+#beads .b{cursor:pointer}
+#beads circle{transition:fill .18s}
+#beads text{font:700 14px "Baloo Bhaijaan 2",system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+#say{min-height:3.6em;border-inline-start:5px solid var(--saffron);padding-inline-start:14px}
+#say b{display:block}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-radius:22px;overflow:hidden}
+.pick button{padding:16px 4px 12px;color:#15324c;font-weight:600;font-size:15px;line-height:1.4;position:relative}
+.pick button:nth-child(3n+1){background:#f7c04f}.pick button:nth-child(3n+2){background:#8fd3d4}.pick button:nth-child(3n){background:#f3a3b1}
+.pick svg{display:block;width:62px;height:62px;margin:0 auto 6px}
+.pick [aria-pressed=true]{box-shadow:inset 0 0 0 4px #15324c}
+.out{background:var(--sheet);margin-top:12px;border-radius:14px;padding:18px 20px}
+.out dl{display:grid;gap:10px}
+.out dt{color:var(--soft);font-size:15px}
+.out dd{margin:0;font-weight:600}
+.yn{list-style:none;padding:0;margin-top:20px}
+.yn li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:2px solid var(--line)}
+.yn svg{flex:none;width:30px;height:30px;margin-top:2px}
+.yn span{color:var(--soft);display:block;font-size:16px}
+.fix{list-style:none;padding:0;margin-top:20px;display:grid;gap:22px}
+.fix s{color:var(--rumman);text-decoration-thickness:2px}
+.fix strong{display:block;width:fit-content;background:var(--saffron-pale);padding:4px 14px 5px;border-radius:4px 14px 14px 14px;margin-top:4px;font-weight:600}
+.size{width:100%;border-collapse:collapse;margin-top:20px;table-layout:fixed}
+.size th{text-align:start;font-weight:600;padding:12px 14px}
+.size td{padding:14px;vertical-align:top;line-height:1.6;border-top:2px solid var(--page)}
+.size :is(th,td):first-child{background:var(--rumman-pale)}
+.size :is(th,td):last-child{background:var(--glaze-pale)}
+.size tr:first-child th:first-child{border-start-start-radius:16px}.size tr:first-child th:last-child{border-start-end-radius:16px}
+.size tr:last-child td:first-child{border-end-start-radius:16px}.size tr:last-child td:last-child{border-end-end-radius:16px}
+.day{list-style:none;padding:0;margin-top:24px;position:relative}
+.day li{position:relative;padding:0 46px 26px 0}
+.day li::before{content:"";position:absolute;right:13px;top:14px;bottom:-14px;width:3px;background:var(--thread)}
+.day li.end::before{display:none}
+.day li::after{content:"";position:absolute;right:2px;top:4px;width:25px;height:25px;border-radius:50%;background:var(--c,var(--glaze));border:3px solid var(--ink)}
+.day p{color:var(--soft)}
+.day .btn{display:inline-block;background:var(--sheet);border:1.5px solid var(--line);color:var(--ink);border-radius:8px;padding:1px 10px;font-size:15px}
+.ask{margin-top:18px}
+.ask label{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:2px solid var(--line);cursor:pointer}
+.ask input{appearance:none;flex:none;width:32px;height:32px;border-radius:50%;border:3px solid var(--thread);background:var(--empty);display:grid;place-items:center;margin:0}
+.ask input:checked{background:var(--glaze);border-color:var(--ink)}
+.ask input:checked::after{content:"";width:13px;height:7px;border:solid var(--page);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+#msg{min-height:3.5em;margin-top:12px;font-weight:600}
+#go{display:block;width:100%;background:var(--ink);color:var(--page);font-weight:600;font-size:18px;border-radius:16px;padding:16px;margin-top:6px}
+#go:active{transform:translateY(2px)}
+.foot{color:var(--soft);font-size:15px;margin-top:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a id="chan" hidden target="_blank" rel="noopener">قناة التحدي</a>
+    <button id="theme" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+  </div>
+
+  <section class="hero">
+    <h1><span data-d></span> خرزة بخيط واحد</h1>
+    <p class="lead">كل يوم تسوي شي صغير، تنضاف خرزة. اضغط على الخرز وشوف الطريق، وبعدها نختار التحدي سوية.</p>
+    <svg id="beads" role="group" aria-label="أيام التحدي"></svg>
+    <p id="say" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>اختار شي تحبه أو ينفعك</h2>
+    <p class="lead">شنو الشي الي دائماً تكول «لازم أبدي بي»؟ اضغط على مجال حتى تشوف شلون يصير تحدي.</p>
+    <div class="pick" id="pick"></div>
+    <div class="out" aria-live="polite"><dl>
+      <div><dt>الهدف</dt><dd id="o-goal"></dd></div>
+      <div><dt>أقل شي باليوم، حتى لو تعبان</dt><dd id="o-min"></dd></div>
+    </dl></div>
+  </section>
+
+  <section>
+    <h2>خليه إلك، مو واجب عليك</h2>
+    <p class="lead">الشي الي راح تسويه بكل الأحوال ما ينحسب تحدي. اختار شي زايد، بقرارك انت.</p>
+    <ul class="yn">
+      <li><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="var(--rumman)"/><path d="m10 10 10 10m0-10L10 20" stroke="var(--page)" stroke-width="3" stroke-linecap="round"/></svg><div>«أحضّر لامتحان المدرسة»<span>هذا واجبك أصلاً، ويخلص ويا الامتحان.</span></div></li>
+      <li><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="var(--rumman)"/><path d="m10 10 10 10m0-10L10 20" stroke="var(--page)" stroke-width="3" stroke-linecap="round"/></svg><div>«أداوم بوقتي»<span>هذا شغلك، وأكو غيرك يحاسبك عليه.</span></div></li>
+      <li><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="var(--glaze)"/><path d="m9 15.500 4 4 8-9" fill="none" stroke="var(--page)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div>«أتعلم الخط العربي بعد الدوام»<span>محد طلبه منك، وانت الي تريده.</span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>اكتبه بحيث تكدر تعدّه</h2>
+    <p class="lead">بآخر اليوم لازم تعرف الجواب بكلمة وحدة: سويته لو لا.</p>
+    <ul class="fix">
+      <li><s>أصير منظم</s><strong>أرتب مكتبي 5 دقايق قبل النوم</strong></li>
+      <li><s>أهتم بصحتي</s><strong>أمشي ربع ساعة بعد العشا</strong></li>
+      <li><s>أتثقف</s><strong>أقرا مقال واحد وأكتب عنه سطرين</strong></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>على قد <span data-d></span> يوم</h2>
+    <p class="lead">هاي المدة تكفي تبني أساس وتشوف فرق، بس ما تكفي للاحتراف. الهدف الكبير يبقى، وهذا أول باب بي.</p>
+    <table class="size">
+      <tr><th>كبير هسه</th><th>يصير بهاي المدة</th></tr>
+      <tr><td>أفتح شركة تطبيقات</td><td>أسوي صفحة ويب بسيطة تشتغل</td></tr>
+      <tr><td>أحجي ألماني بطلاقة</td><td>أعرّف عن نفسي بدقيقة كاملة</td></tr>
+      <tr><td>أشارك بسباق دولي</td><td>أركض 10 دقايق بدون ما أوكف</td></tr>
+      <tr><td>أوصل مليون متابع</td><td>أنشر 8 فيديوهات قصيرة</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>يومك ويا <span id="bot">البوت</span></h2>
+    <ol class="day">
+      <li><h3>يذكرك بوقتك</h3><p>بالساعة الي تختارها انت. وإذا نسيت، يرجع يذكرك.</p></li>
+      <li style="--c:var(--saffron)"><h3>تخلص وتسجّل</h3><p>اضغط <span class="btn">✅ كملت تحدي اليوم</span> وجاوب كم سؤال قصير، وتنضاف خرزتك.</p></li>
+      <li style="--c:var(--rumman)"><h3>يوم صعب؟</h3><p>اضغط <span class="btn">😮‍💨 ما أكدر اليوم</span> وينطيك نسخة أسهل، بدل ما ينقطع الخيط.</p></li>
+      <li data-f="n"><h3>الساعة 12 بالليل</h3><p>يسألك شنو تريد تسوي باجر. اكتب 3 مهام صغيرة وتلكاهن بتذكير اليوم الجاي.</p></li>
+      <li data-f="w" style="--c:var(--saffron)"><h3>كل أسبوع</h3><p>ملخص بي شكد كملت، شنو نجح وياك، وشنو تعدّل.</p></li>
+    </ol>
+    <p class="lead" data-f="a">🤖 مساعد ذكاء اصطناعي يساعدك ترتب هدفك ويقترح خيارات تناسبه. اكتب براحتك حتى لو بي أخطاء، بس لا تكتب معلومات خاصة.</p>
+  </section>
+
+  <section>
+    <h2>جاهز تكتب هدفك؟</h2>
+    <div class="ask" id="ask">
+      <label><input type="checkbox">أريده آني، مو أحد فرضه عليّ</label>
+      <label><input type="checkbox">أكدر أسويه حتى بيوم تعبان</label>
+      <label><input type="checkbox">أعرف بآخر اليوم سويته لو لا</label>
+      <label><input type="checkbox"><span>يصير بـ<span data-d></span> يوم</span></label>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+    <button id="go">ارجع للبوت واكتب هدفك</button>
+    <p class="foot" id="foot" hidden>اضغط سهم الرجوع حتى تطلع من الصفحة.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)}, all=function(s){return [].slice.call(document.querySelectorAll(s))};
+/* الإعدادات توصل من البوت بالرابط: d المدة، n الاسم، f الميزات، ch القناة */
+var q=new URLSearchParams(location.search), D=parseInt(q.get("d"),10);
+if(!(D>=5&&D<=60)) D=29;
+var F=q.has("f")?q.get("f"):"nwa", name=(q.get("n")||"").slice(0,30), ch=q.get("ch")||"";
+all("[data-d]").forEach(function(e){e.textContent=D});
+if(name) $("#bot").textContent=name;
+all("[data-f]").forEach(function(e){e.hidden=F.indexOf(e.dataset.f)<0});
+all(".day li:not([hidden])").pop().className="end";
+if(/^https:\/\/t\.me\/[\w+\/-]+$/.test(ch)){$("#chan").href=ch;$("#chan").hidden=false}
+
+/* تليجرام (بدون سكربت خارجي حتى تفتح الصفحة بسرعة وبدون VPN) */
+function tg(ev,data){
+  var s=JSON.stringify(data||{});
+  try{
+    if(window.TelegramWebviewProxy){TelegramWebviewProxy.postEvent(ev,s);return true}
+    if(window.external&&"notify" in window.external){window.external.notify(JSON.stringify({eventType:ev,eventData:data||{}}));return true}
+    if(window.parent!==window){window.parent.postMessage(JSON.stringify({eventType:ev,eventData:data||{}}),"https://web.telegram.org");return true}
+  }catch(e){}
+  return false;
+}
+var dark=matchMedia("(prefers-color-scheme:dark)").matches;
+try{
+  var tp=JSON.parse(new URLSearchParams(location.hash.slice(1)).get("tgWebAppThemeParams")||"{}").bg_color;
+  if(tp){var n=parseInt(tp.slice(1),16);dark=((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000<128}
+}catch(e){}
+try{var saved=localStorage.getItem("theme");if(saved)dark=saved==="dark"}catch(e){}
+function paint(){document.documentElement.dataset.theme=dark?"dark":"light";
+  tg("web_app_set_header_color",{color:dark?"#0e2436":"#eaf5f4"});tg("web_app_set_background_color",{color:dark?"#0e2436":"#eaf5f4"})}
+$("#theme").onclick=function(){dark=!dark;paint();try{localStorage.setItem("theme",dark?"dark":"light")}catch(e){}};
+paint();tg("web_app_ready");tg("web_app_expand");
+
+/* الخرز */
+var svg=$("#beads"),NS="http://www.w3.org/2000/svg",PER=6,GX=58,GY=56,R=20,rows=Math.ceil(D/PER),pts=[];
+for(var i=0;i<D;i++){var r=Math.floor(i/PER),c=i%PER;if(r%2)c=PER-1-c;pts.push([360-35-c*GX,30+r*GY+Math.sin(i*1.05)*5])}
+svg.setAttribute("viewBox","0 0 360 "+(rows*GY+8));
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+var path="M"+pts[0];
+for(i=1;i<D;i++){var a=pts[i-1],b=pts[i];
+  if(i%PER===0){var o=Math.floor((i-1)/PER)%2?30:-30;path+=" C"+(a[0]+o)+" "+(a[1]+8)+" "+(b[0]+o)+" "+(b[1]-8)+" "+b}else path+=" L"+b}
+el("path",{d:path,fill:"none",stroke:"var(--thread)","stroke-width":4,"stroke-linecap":"round"});
+var COL=["#0f8794","#f5b32a","#c9314f"],TXT=["#fff","#15324c","#fff"];
+var beads=pts.map(function(p,i){
+  var g=el("g",{"class":"b",tabindex:0,role:"button","aria-label":"اليوم "+(i+1)});
+  el("circle",{cx:p[0],cy:p[1],r:28,fill:"transparent"},g);
+  var o={c:el("circle",{cx:p[0],cy:p[1],r:R,"stroke-width":3},g),s:el("ellipse",{cx:p[0]-7,cy:p[1]-9,rx:5,ry:3,fill:"#fff",opacity:.55,transform:"rotate(-35 "+(p[0]-7)+" "+(p[1]-9)+")"},g),t:el("text",{x:p[0],y:p[1]+5},g)};
+  o.t.textContent=i+1;
+  g.onclick=function(){fill(i+1)};
+  g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fill(i+1)}};
+  return o});
+function word(n){return n===1?"يوم واحد":n===2?"يومين":n<=10?n+" أيام":n+" يوم"}
+function fill(n){
+  beads.forEach(function(b,i){var on=i<n,k=i%3;
+    b.c.setAttribute("fill",on?COL[k]:"var(--empty)");b.c.setAttribute("stroke",on?"var(--ink)":"var(--thread)");
+    b.t.setAttribute("fill",on?TXT[k]:"var(--soft)");b.s.setAttribute("visibility",on?"visible":"hidden")});
+  var left=D-n,m=n===1?"أول خرزة أصعب وحدة. خليها صغيرة وخلصها.":
+    left===0?"كمل الخيط. هسه عندك شي بنيته بإيدك.":
+    n<=7?"بالبداية ركز بس إنك ما تقطع، حتى لو سويت أقل شي.":
+    n<D/2?"الحماس يخف هنا، وهذا طبيعي. أقل شي باليوم يكفي.":
+    n<D-5?"عبرت النص. هسه تكدر تشوف الفرق عن أول يوم.":"باقي شوية. لا توكف قريب من النهاية.";
+  $("#say").innerHTML="";var bb=document.createElement("b");bb.textContent="اليوم "+n+(left?"، باقي "+word(left):"");
+  $("#say").appendChild(bb);$("#say").appendChild(document.createTextNode(m));
+}
+fill(Math.min(8,D));
+
+/* المجالات */
+var S='fill="none" stroke="#15324c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+var P=[
+["العود","أعزف مقطوعة بسيطة من البداية للنهاية","أدوزن العود وأعزف دقيقتين",
+ '<path fill="#c9742e" d="M33 27c13 0 18 9 18 17 0 10-8 16-18 16s-18-6-18-16c0-8 5-17 18-17Z"/><circle cx="33" cy="43" r="5" fill="#15324c"/><path d="M33 53V12m-6 41h12M33 12l-9-7m5 4 3-5m-8 1 2 5"/>'],
+["البرمجة","أسوي صفحة ويب بسيطة تشتغل","أكتب 5 أسطر كود",
+ '<rect x="7" y="12" width="50" height="34" rx="4" fill="#fff"/><path d="M7 21h50M24 28l-6 5 6 5m16-10 6 5-6 5m-6-12-4 14M22 56h20M32 46v10"/>'],
+["القراءة","أخلص كتاب واحد كامل","أقرا صفحتين",
+ '<path fill="#fff" d="M32 18c-6-5-15-6-25-5v35c10-1 19 0 25 5 6-5 15-6 25-5V13c-10-1-19 0-25 5Z"/><path d="M32 18v35M14 23c4 0 8 1 11 3m-11 6c4 0 8 1 11 3m14-9c3-2 7-3 11-3m-11 12c3-2 7-3 11-3"/>'],
+["التصوير","أجمع ألبوم بي 20 صورة أعتز بيها","ألتقط صورة وحدة بتركيز",
+ '<path fill="#fff" d="M8 20h12l4-7h16l4 7h12v32H8Z"/><circle cx="32" cy="35" r="10" fill="#0f8794"/><circle cx="32" cy="35" r="4" fill="#fff"/><path d="M48 27h2"/>'],
+["الرياضة","أركض 10 دقايق بدون ما أوكف","ألبس حذاء الرياضة وأمشي 5 دقايق",
+ '<path fill="#fff" d="M6 42V26c6 3 11 2 14-3l18 14c5 3 18 2 20 10v3H6Z"/><path fill="#c9314f" d="M6 45h52v7H10c-3 0-4-2-4-7Z"/><path d="m25 32 5-4m0 8 5-4"/>'],
+["اللغات","أعرّف عن نفسي بدقيقة كاملة بلغة جديدة","أحفظ 3 كلمات وأستخدمهن بجملة",
+ '<path fill="#fff" d="M6 10h34v24H20l-8 8v-8H6Z"/><path fill="#f5b32a" d="M28 38v-4h12V22h18v24h-6v8l-8-8H28Z"/><path d="M15 27l6-11 6 11m-10-4h8m18 9h8m-4-4v0"/>'],
+["المحتوى","أنشر 8 فيديوهات قصيرة","أكتب فكرة فيديو وحدة",
+ '<rect x="19" y="5" width="26" height="54" rx="5" fill="#fff"/><path fill="#c9314f" d="m28 24 11 7-11 7Z"/><path d="M29 52h6M10 22v18M4 27v8m50-13v18m6-13v8"/>'],
+["الرسم","أرسم وجه كامل يشبه صاحبه","أرسم شكل واحد لو بس خطوطه",
+ '<path fill="#fff" d="M32 9c15 0 25 9 25 21 0 9-7 11-13 10-5-1-8 2-6 6 2 5 0 9-6 9C17 55 7 45 7 32S18 9 32 9Z"/><circle cx="20" cy="27" r="4" fill="#c9314f"/><circle cx="31" cy="19" r="4" fill="#f5b32a"/><circle cx="44" cy="25" r="4" fill="#0f8794"/><circle cx="19" cy="40" r="4" fill="#15324c"/>'],
+["الكتابة","أكمل قصة قصيرة أو 10 خواطر","أكتب سطرين",
+ '<path fill="#fff" d="M12 7h30v50H12Z"/><path d="M19 18h16m-16 9h16m-16 9h8"/><path fill="#f5b32a" d="m30 46 20-24 8 7-20 24-10 3Z"/><path d="m45 28 8 7"/>']
+];
+P.forEach(function(p,i){
+  var b=document.createElement("button");b.type="button";
+  b.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true" '+S+'>'+p[3]+'</svg>';b.appendChild(document.createTextNode(p[0]));
+  b.onclick=function(){all("#pick button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});$("#o-goal").textContent=p[1];$("#o-min").textContent=p[2]};
+  $("#pick").appendChild(b);if(!i)b.onclick();
+});
+
+/* الفحص الأخير */
+function count(){var n=all("#ask input:checked").length;
+  $("#msg").textContent=n===4?"هدفك جاهز. اكتبه للبوت هسه قبل ما يروح من بالك.":
+    n?"زين. الي ما أشرت عليه، صغّر الهدف لحد ما يصير صح.":"فكر بهدفك وأشر على الي ينطبق عليه."}
+$("#ask").onchange=count;count();
+$("#go").onclick=function(){if(!tg("web_app_close"))$("#foot").hidden=false};
+})();
+</script>
+</body>
+</html>
